@@ -1,3 +1,7 @@
+## Ссылки
+
+- https://uneex.org/FrBrGeorge/ActualEducationalTasks/UniversalCache
+
 ## Алгоритмы топологической сортировки графа зависимостей:
 - Алгоритм Кана – https://en.wikipedia.org/wiki/Topological_sorting
 - Алгоритм Тарьяна (Depth-first search) – https://e-maxx.ru/algo/topological_sort
