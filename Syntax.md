@@ -12,7 +12,7 @@ def download() -> list[Homework]:
 def make(hw: Homework) -> tuple[Versioned[Solution], list[Versioned[Check]]]:
 	...
 
-def runtime(solution: Solution) -> Versioned[CheckResult]
+def runtime(solution: Solution) -> Versioned[CheckResult]:
 	...
 
 def validate(solution: Solution) -> Versioned[CheckResult];
