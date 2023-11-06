@@ -1,3 +1,4 @@
+#Архитектура
 
 ![Pasted image 20231031102553](https://github.com/Nikita-Barabanov/UniversalCache/assets/108832418/c280e456-d370-4417-8b9c-2989c97e8eae)
 
@@ -24,3 +25,10 @@
 - `clean` – чистит историю по запросу пользователя, удаляет ненужные данные/историю в случае указания целей  
 	- `def clean()`
 	- `def delete_history()`
+
+# Объектная модель
+- Родительский класс всех кэшируемых объектов – UniversalCache, в нем хранятся ID (hash), timestamp (самый актуальный), history (dict[timestamp: UniversalCache])
+- SourceCache(UniversalCache) – content (?)
+- GeneratedCache(UniversalCache) – content (?), predecessors (list[SourceCache | GeneratedCache])
+- ProcedureCache(UniversalCache) – predecessors (list[SourceCache | GeneratedCache]), successors (list[SourceCache | GeneratedCache])
+Edge, Node?
