@@ -32,3 +32,6 @@
 - GeneratedCache(UniversalCache) – content (?), predecessors (list[SourceCache | GeneratedCache])
 - ProcedureCache(UniversalCache) – predecessors (list[SourceCache | GeneratedCache]), successors (list[SourceCache | GeneratedCache])
 Edge, Node?
+
+# Предложения по реализации
+- [NetworkX](https://networkx.org/) умеет все, что только хочется. Вершинами могут быть любые хэшируемые объекты (хэш не должен зависеть от содержимого вершины, для HWorker это понятно – задание/номер/студент. Как выглядит в общем виде? Имя параметра?), а с ребрами можно ассоциировать вообще любой объект. Умеет в [топологическую сортировку](https://networkx.org/documentation/latest/reference/algorithms/generated/networkx.algorithms.dag.topological_sort.html), и красивую
