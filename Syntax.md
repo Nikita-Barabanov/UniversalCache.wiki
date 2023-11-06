@@ -15,7 +15,7 @@ def make(hw: Homework) -> tuple[Versioned[Solution], list[Versioned[Check]]]:
 def runtime(solution: Solution) -> Versioned[CheckResult]:
 	...
 
-def validate(solution: Solution) -> Versioned[CheckResult];
+def validate(solution: Solution) -> Versioned[CheckResult]:
 	...
 
 def attendance_validate(solution: Versioned[Solution, 0]) -> Versioned[CheckResult]:
