@@ -6,7 +6,7 @@
 - `Versioned[type, ...]` означает, что процедура работает со всеми версиями объекта
 
 ```python
-def download() -> list[Homework]:
+def download() -> list[Versioned[Homework]]:
 	...
 
 def make(hw: Homework) -> tuple[Versioned[Solution], list[Versioned[Check]]]:
