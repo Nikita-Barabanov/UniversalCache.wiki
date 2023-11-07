@@ -9,16 +9,16 @@
 def download() -> list[Versioned[Homework]]:
 	...
 
-def make(hw: Homework) -> tuple[Versioned[Solution], list[Versioned[Check]]]:
+def make(hw: Homework) -> tuple[Versioned[Solution], list[Check]]:
 	...
 
-def runtime(solution: Solution) -> Versioned[CheckResult]:
+def runtime(solution: Solution) -> CheckResult:
 	...
 
-def validate(solution: Solution) -> Versioned[CheckResult]:
+def validate(solution: Solution) -> CheckResult:
 	...
 
-def attendance_validate(solution: Versioned[Solution, 0]) -> Versioned[CheckResult]:
+def attendance_validate(solution: Versioned[Solution, 0]) -> CheckResult:
 	...
 
 def score(check_results: list[Versioned[CheckResult, ...]]) -> Versioned[Score]:
