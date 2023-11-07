@@ -37,11 +37,10 @@ def compile(src: c_file) -> o_file:
 	...
 ```
 
-==#TODO==
-- `@target` явно обозначает цель для пользователя
+- `@targets` явно обозначает цели для пользователя
 
 ```python
-@target
+@targets([(first_o, ), (second_o, ), (third_o, )])
 @sources("src", [(first_c, ), (second_c), (third_c, )])
 def compile(src: c_file) -> o_file:
 	...
