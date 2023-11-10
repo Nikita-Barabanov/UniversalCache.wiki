@@ -12,6 +12,7 @@ def download() -> list[Versioned[Homework]]:
 def get_solutions(hw: Homework) -> Versioned[Solution]:
 	...
 
+@mapping("hw": "{0}", "return": "{0}_check{inc}")
 def get_checks(hw: Homework) -> list[Check]:
         ...
 
