@@ -13,8 +13,8 @@ def download() -> list[Versioned[Homework]]:
 def get_solutions(hw: Homework) -> Versioned[Solution]:
 	...
 
-@mapping("hw": "{user_ID}:{task_ID}", "return": "{user_ID}:{task_ID}/{inc}") 
-# Вообще должно быть {name} вместо {inc}, нужно как-то добавить использование переменных из внутреннего scope функции
+@mapping("hw": "{user_ID}:{task_ID}", "return": "{user_ID}:{task_ID}/{.name}") 
+# Вообще должно быть {name} вместо {inc}, нужно как-то добавить использование переменных из внутреннего scope функции, есть вариант с точкой в начале == поле объекта
 def get_checks(hw: Homework) -> list[Check]:
         ...
 
@@ -34,11 +34,12 @@ def attendance_validate(solution: Versioned[Solution, 0]) -> CheckResult:
 def custom_validate(solution: Versioned[Solution, ...]) -> CheckResult:
 	...
 
-@mapping("check_results": "{user_ID}:{task_ID}", "return": "{user_ID}/{task_ID}/{f_name}") 
-# Опять внутренняя переменная, непонятно как лучше реализовать
+@mapping("check_results": "{user_ID}:{task_ID}", "return": "{user_ID}/{task_ID}/{.f_name}") 
+# Опять внутренняя переменная, непонятно как лучше реализовать, есть вариант с точкой в начале == поле объекта
 def score(check_results: list[CheckResult]) -> Score:
 	...
 
+# ?
 def final_score(scores: list[Score]) -> FinalScore:
 	...
 ```
