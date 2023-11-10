@@ -66,18 +66,18 @@ def get_checks(hw: Homework) -> list[Check]:
 
 ## Альтернативный вариант
 
-Возможна замена декоратора на ту же информацию в докстринге функции:
+Возможна замена декоратора на ту же информацию в докстринге функции, но тогда приедтся зафиксировать один стиль оформления докстрингов:
 
 ```python
 def runtime(solution: Solution, check: Check) -> CheckResult:
-        ```
-        Функция запуска runtime теста
+        """Функция запуска runtime теста
+
         :param solution: -
-        :id solution: {1}
+        :id solution: '{1}'
         :param check: -
-        :id check: {2}
+        :id check: '{2}'
         :return: -
-        :id return: {1}{2}
-        ```
+        :id return: '{1}{2}'
+        """
 	...
 ```
