@@ -13,23 +13,29 @@ def download() -> list[Versioned[Homework]]:
 def get_solutions(hw: Homework) -> Versioned[Solution]:
 	...
 
-@mapping("hw": "{user_ID}:{task_ID}", "return": "{user_ID}:{task_ID}/{inc}") # Вообще должно быть {name} вместо {inc}, нужно как-то добавить использование переменных из внутреннего scope функции
+@mapping("hw": "{user_ID}:{task_ID}", "return": "{user_ID}:{task_ID}/{inc}") 
+# Вообще должно быть {name} вместо {inc}, нужно как-то добавить использование переменных из внутреннего scope функции
 def get_checks(hw: Homework) -> list[Check]:
         ...
 
-@mapping("solution": "{solution_ID}", "{checker_ID}": "{2}", "return": "{checker_ID}@{solution_ID}")
+@mapping("solution": "{solution_ID}", "checker": "{checker_ID}", "return": "{runtime}@{checker_ID}@{solution_ID}")
 def runtime(solution: Solution, check: Check) -> CheckResult:
 	...
 
+@mapping("solution": "{solution_ID}", "return": "{validate}@{checker_ID}@{solution_ID}")
 def validate(solution: Solution) -> CheckResult:
 	...
 
+@mapping("solution": "{solution_ID}", "return": "{validate}@{checker_ID}@{solution_ID}")
 def attendance_validate(solution: Versioned[Solution, 0]) -> CheckResult:
 	...
 
+@mapping("solution": "{solution_ID}", "return": "{validate}@{checker_ID}@{solution_ID}")
 def custom_validate(solution: Versioned[Solution, ...]) -> CheckResult:
 	...
 
+@mapping("check_results": "{user_ID}:{task_ID}", "return": "{user_ID}/{task_ID}/{f_name}") 
+# Опять внутренняя переменная, непонятно как лучше реализовать
 def score(check_results: list[CheckResult]) -> Score:
 	...
 
