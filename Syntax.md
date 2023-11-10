@@ -39,7 +39,7 @@ def custom_validate(solution: Versioned[Solution, ...]) -> CheckResult:
 def score(check_results: list[CheckResult]) -> Score:
 	...
 
-# ?
+# TODO
 def final_score(scores: list[Score]) -> FinalScore:
 	...
 ```
