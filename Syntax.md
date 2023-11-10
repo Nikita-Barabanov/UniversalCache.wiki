@@ -15,7 +15,7 @@ def get_solutions(hw: Homework) -> Versioned[Solution]:
 def get_checks(hw: Homework) -> list[Check]:
         ...
 
-def runtime(solution: Solution) -> CheckResult:
+def runtime(solution: Solution, check: Check) -> CheckResult:
 	...
 
 def validate(solution: Solution) -> CheckResult:
@@ -39,12 +39,18 @@ def final_score(scores: list[Score]) -> FinalScore:
 - `@mapping` - декоратор для указания вида id объектов рецепта
 
 ```python
-@mapping("src": "{}.c", "return": "{}.o")
+@mapping("solution": "{1}", "check": "{2}", "return": "{1}{2}")
+def runtime(solution: Solution, check: Check) -> CheckResult:
+	...
+```
+
+```python
+@mapping("src": "{}.c", "return": "{}.o") # здесь декоратор необязателен
 def compile(src: file_c) -> file_o:
         ...
 ```
 
-Для объектов `file_` `mapping` с суффиксами применяется автоматически, так что в примере выше декоратор писать необязательно
+UnivFile класс обертка для работы с файлами, дополнительная проверка суффикса имени дочернего класса == суффиксу id конкретного файла (пути к нему) при запуске. Для объектов вида `file_` `mapping` с суффиксами применяется автоматически, так что в примере выше декоратор писать необязательно
 
 ## Примеры с указанием конкретных исходников (устарело)
 
