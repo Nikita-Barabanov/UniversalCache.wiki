@@ -69,6 +69,14 @@ def runtime(solution: Solution, check: Check) -> CheckResult:
 	...
 ```
 
+- `{inc}` - означает счетчик в id, увеличивающийся с каждым объектом в рецепте
+
+```python
+@mapping("hw": "{0}", "return": "{0}_check{inc}")
+def get_checks(hw: Homework) -> list[Check]:
+        ...
+```
+
 ## Примеры с указанием конкретных исходников (устарело)
 
 - `@sources` декоратор для явного указания объектов, к которым применяется функция, как `@parametrize` из `pytest`
