@@ -9,8 +9,11 @@
 def download() -> list[Versioned[Homework]]:
 	...
 
-def make(hw: Homework) -> tuple[Versioned[Solution], list[Check]]:
+def get_solutions(hw: Homework) -> Versioned[Solution]:
 	...
+
+def get_checks(hw: Homework) -> list[Check]:
+        ...
 
 def runtime(solution: Solution) -> CheckResult:
 	...
@@ -21,10 +24,13 @@ def validate(solution: Solution) -> CheckResult:
 def attendance_validate(solution: Versioned[Solution, 0]) -> CheckResult:
 	...
 
-def score(check_results: list[Versioned[CheckResult, ...]]) -> Versioned[Score]:
+def custom_validate(solution: Versioned[Solution, ...]) -> CheckResult:
 	...
 
-def final_score(scores: list[Score]) -> Versioned[FinalScore]:
+def score(check_results: list[CheckResult]) -> Score:
+	...
+
+def final_score(scores: list[Score]) -> FinalScore:
 	...
 ```
 
