@@ -9,14 +9,15 @@
 def download() -> list[Versioned[Homework]]:
 	...
 
+@mapping("hw": "{depot_prefix}.{user_ID}:{task_ID}", "return": "{user_ID}:{task_ID}")
 def get_solutions(hw: Homework) -> Versioned[Solution]:
 	...
 
-@mapping("hw": "{0}", "return": "{0}_check{inc}")
+@mapping("hw": "{user_ID}:{task_ID}", "return": "{user_ID}:{task_ID}/{inc}") # Вообще должно быть {name} вместо {inc}, нужно как-то добавить использование переменных из внутреннего scope функции
 def get_checks(hw: Homework) -> list[Check]:
         ...
 
-@mapping("solution": "{1}", "check": "{2}", "return": "{1}{2}")
+@mapping("solution": "{solution_ID}", "{checker_ID}": "{2}", "return": "{checker_ID}@{solution_ID}")
 def runtime(solution: Solution, check: Check) -> CheckResult:
 	...
 
@@ -62,7 +63,7 @@ def compile(src: file_c) -> file_o:
 - `{inc}` - означает счетчик в `id`, увеличивающийся с каждым объектом в рецепте
 
 ```python
-@mapping("hw": "{0}", "return": "{0}_check{inc}")
+@mapping("hw": "{user_ID}:{task_ID}", "return": "{user_ID}:{task_ID}/{inc}")
 def get_checks(hw: Homework) -> list[Check]:
         ...
 ```
