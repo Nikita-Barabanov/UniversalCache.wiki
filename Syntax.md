@@ -15,6 +15,7 @@ def get_solutions(hw: Homework) -> Versioned[Solution]:
 def get_checks(hw: Homework) -> list[Check]:
         ...
 
+@mapping("solution": "{1}", "check": "{2}", "return": "{1}{2}")
 def runtime(solution: Solution, check: Check) -> CheckResult:
 	...
 
@@ -51,6 +52,22 @@ def compile(src: file_c) -> file_o:
 ```
 
 UnivFile класс обертка для работы с файлами, дополнительная проверка суффикса имени дочернего класса == суффиксу id конкретного файла (пути к нему) при запуске. Для объектов вида `file_` `mapping` с суффиксами применяется автоматически, так что в примере выше декоратор писать необязательно
+
+Возможна замена декоратора на ту же информацию в докстринге функции:
+
+```python
+def runtime(solution: Solution, check: Check) -> CheckResult:
+        ```
+        Функция запуска runtime теста
+        :param solution: -
+        :id solution: {1}
+        :param check: -
+        :id check: {2}
+        :return: -
+        :id return: {1}{2}
+        ```
+	...
+```
 
 ## Примеры с указанием конкретных исходников (устарело)
 
@@ -97,7 +114,7 @@ def python_project():
 ```
 
 - `UnivFile` класс обертка для работы с файлами, дополнительная проверка префикс имени дочернего класса == суффиксу конкретного файла при запуске  
-## Примеры из Make
+## Примеры из Make (устарело)
 
 ```make
 html: source
