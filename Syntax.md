@@ -56,6 +56,18 @@ UnivFile класс обертка для работы с файлами, доп
 
 Возможна замена декоратора на ту же информацию в докстринге функции:
 
+- `{inc}` - означает счетчик в id, увеличивающийся с каждым объектом в рецепте
+
+```python
+@mapping("hw": "{0}", "return": "{0}_check{inc}")
+def get_checks(hw: Homework) -> list[Check]:
+        ...
+```
+
+## Альтернативный вариант
+
+Возможна замена декоратора на ту же информацию в докстринге функции:
+
 ```python
 def runtime(solution: Solution, check: Check) -> CheckResult:
         ```
@@ -68,12 +80,4 @@ def runtime(solution: Solution, check: Check) -> CheckResult:
         :id return: {1}{2}
         ```
 	...
-```
-
-- `{inc}` - означает счетчик в id, увеличивающийся с каждым объектом в рецепте
-
-```python
-@mapping("hw": "{0}", "return": "{0}_check{inc}")
-def get_checks(hw: Homework) -> list[Check]:
-        ...
 ```
