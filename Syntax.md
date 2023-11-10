@@ -84,11 +84,11 @@ def runtime(solution: Solution, check: Check) -> CheckResult:
         """Функция запуска runtime теста
 
         :param solution: -
-        :id solution: '{1}'
+        :id solution: '{solution_ID}'
         :param check: -
-        :id check: '{2}'
+        :id check: '{checker_ID}'
         :return: -
-        :id return: '{1}{2}'
+        :id return: '{runtime}@{checker_ID}@{solution_ID}'
         """
 	...
 ```
