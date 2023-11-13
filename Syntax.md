@@ -18,19 +18,19 @@ def get_solutions(hw: Homework) -> Versioned[Solution]:
 def get_checks(hw: Homework) -> list[Check]:
         ...
 
-@mapping("solution": "{solution_ID}", "checker": "{checker_ID}", "return": "{runtime}@{checker_ID}@{solution_ID}")
+@mapping("solution": "{solution_ID}", "checker": "{checker_ID}", "return": "runtime@{checker_ID}@{solution_ID}")
 def runtime(solution: Solution, check: Check) -> CheckResult:
 	...
 
-@mapping("solution": "{solution_ID}", "return": "{validate}@{checker_ID}@{solution_ID}")
+@mapping("solution": "{solution_ID}", "return": "validate@{checker_ID}@{solution_ID}")
 def validate(solution: Solution) -> CheckResult:
 	...
 
-@mapping("solution": "{solution_ID}", "return": "{validate}@{checker_ID}@{solution_ID}")
+@mapping("solution": "{solution_ID}", "return": "validate@{checker_ID}@{solution_ID}")
 def attendance_validate(solution: Versioned[Solution, 0]) -> CheckResult:
 	...
 
-@mapping("solution": "{solution_ID}", "return": "{validate}@{checker_ID}@{solution_ID}")
+@mapping("solution": "{solution_ID}", "return": "validate@{checker_ID}@{solution_ID}")
 def custom_validate(solution: Versioned[Solution, ...]) -> CheckResult:
 	...
 
