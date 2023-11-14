@@ -93,7 +93,29 @@ def runtime(solution: Solution, check: Check) -> CheckResult:
 	...
 ```
 
+## Примеры
+
 ```python
 def archive(src: file_c) -> list[Versioned[file_zip]]:
 	...
+```
+
+```python
+@mapping("program": "{program_ID}", "input": "{test_ID}", "return": "output@{program_ID}@{test_ID}")
+def run(program: Solution, input: Test) -> TestResult:
+	...
+```
+```python
+def venv() -> Environment:
+  ...
+
+@mapping("venv": "{}", "return": "{}@project")
+def python_project(venv: Environment) -> Project:
+  ...
+```
+
+```python
+@mapping("docs_dir": "specific/path", "return": "my_docs")
+def sphinx(docs_dir: Path) -> file_html:
+  ...
 ```
