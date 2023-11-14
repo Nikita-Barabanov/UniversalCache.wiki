@@ -92,3 +92,8 @@ def runtime(solution: Solution, check: Check) -> CheckResult:
         """
 	...
 ```
+
+```python
+def download() -> list[Versioned[file_zip]]:
+	...
+```
