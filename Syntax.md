@@ -94,6 +94,6 @@ def runtime(solution: Solution, check: Check) -> CheckResult:
 ```
 
 ```python
-def download() -> list[Versioned[file_zip]]:
+def archive(src: file_c) -> list[Versioned[file_zip]]:
 	...
 ```
